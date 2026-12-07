@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShopAssist | Demo Store</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">S</span><span>ShopAssist</span></a>
+    <nav><a href="#products">Shop</a><a href="#help">Help</a><a href="#about">About</a></nav>
+    <button class="cart" id="openChatTop">Need help? <span>↗</span></button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">THE FRIENDLY ONLINE STORE</p>
+        <h1>Good finds.<br><em>Better service.</em></h1>
+        <p class="hero-text">Discover everyday essentials and get helpful support whenever you need it. Try our ShopAssist demo for instant answers.</p>
+        <div class="hero-actions"><a class="primary" href="#products">Explore products</a><button class="secondary" id="heroChat">Chat with us</button></div>
+        <div class="trust"><span>✓ Secure demo checkout</span><span>✓ Friendly support</span><span>✓ Order updates</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="art-card card-one"><span class="art-icon">✦</span><small>THE DAILY EDIT</small><strong>Little things<br>that make life<br>easier.</strong></div>
+        <div class="art-card card-two"><div class="sun"></div><span>SHOP SMARTER</span><b>Thoughtful<br>everyday goods</b></div>
+        <div class="floating-tag">Here to help <span>✳</span></div>
+      </div>
+    </section>
+    <section class="benefits" id="about">
+      <div><span>01</span><strong>Easy ordering</strong><small>A simple shopping experience</small></div>
+      <div><span>02</span><strong>Helpful answers</strong><small>Support when you need it</small></div>
+      <div><span>03</span><strong>Order updates</strong><small>Know where your parcel is</small></div>
+    </section>
+    <section class="products" id="products">
+      <div class="section-heading"><div><p class="eyebrow">A FEW CUSTOMER FAVOURITES</p><h2>Popular picks</h2></div><span class="demo-label">DEMO CATALOGUE</span></div>
+      <div class="product-grid">
+        <article class="product"><div class="product-art mug">☕</div><p>HOME & LIVING</p><h3>Everyday Ceramic Mug</h3><b>£12.00</b></article>
+        <article class="product"><div class="product-art bag">▱</div><p>ACCESSORIES</p><h3>Canvas Weekend Tote</h3><b>£18.00</b></article>
+        <article class="product"><div class="product-art bottle">♧</div><p>ON THE GO</p><h3>Reusable Water Bottle</h3><b>£16.00</b></article>
+      </div>
+    </section>
+    <section class="help-strip" id="help"><div><p class="eyebrow">NEED A HAND?</p><h2>We're only a message away.</h2><p>Track an order, ask about delivery, or find out how returns work.</p></div><button class="primary" id="helpChat">Start a conversation ↗</button></section>
+  </main>
+  <footer><a class="brand" href="#"><span class="brand-mark">S</span><span>ShopAssist</span></a><span>Demo storefront · Sample products and orders only</span></footer>
+  <button class="chat-launcher" id="chatLauncher" aria-label="Open ShopAssist chat"><span class="launcher-spark">✳</span><span>Chat with us</span><b>↗</b></button>
+  <section class="chat-panel" id="chatPanel" aria-label="ShopAssist chat" hidden>
+    <div class="chat-header"><div class="agent-avatar">S</div><div><strong>ShopAssist</strong><small><i></i> Online · Demo assistant</small></div><button id="closeChat" aria-label="Close chat">×</button></div>
+    <div class="chat-messages" id="messages" aria-live="polite">
+      <div class="message bot"><div class="bubble">Hi there! 👋 Welcome to ShopAssist. I'm here to help with orders, delivery, returns and product questions.</div></div>
+      <div class="quick-actions">
+        <button data-message="Track my order">Track my order</button><button data-message="What is your returns policy?">Returns policy</button><button data-message="What are your delivery options?">Delivery info</button><button data-message="I want to speak to a person">Speak to a person</button>
+      </div>
+    </div>
+    <form class="chat-input" id="chatForm"><input id="userInput" placeholder="Type your message..." autocomplete="off" aria-label="Type your message"><button aria-label="Send message">➤</button></form>
+    <div class="chat-foot">ShopAssist demo · Please don't enter real personal or payment details</div>
+  </section>
+  <script src="app.js"></script>
+</body>
+</html>
