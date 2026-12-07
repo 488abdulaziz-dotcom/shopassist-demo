@@ -1,6 +1,9 @@
 const panel = document.getElementById('chatPanel');
 const messages = document.getElementById('messages');
 const input = document.getElementById('userInput');
+// Set this to the deployed Cloudflare Worker URL ending in /api/chat.
+const AI_ENDPOINT = '';
+const conversation = [];
 const openers = ['chatLauncher','openChatTop','heroChat','helpChat'];
 openers.forEach(id => document.getElementById(id).addEventListener('click', () => { panel.hidden = false; input.focus(); }));
 document.getElementById('closeChat').addEventListener('click', () => panel.hidden = true);
@@ -42,10 +45,38 @@ function reply(raw) {
   if(t.includes('hello') || t.includes('hi ') || t==='hi' || t==='hey') return 'Hello! How can I help? You can ask me to track an order, explain delivery, learn about returns, or answer a product question.';
   return 'I can help with order tracking, delivery, returns, refunds and product information. What would you like to know? You can also choose one of the quick actions above.';
 }
-function send(text) {
+async function send(text) {
   const value=(text || input.value).trim(); if(!value) return;
   addMessage(value,'user'); input.value='';
-  window.setTimeout(()=>addMessage(reply(value),'bot'),250);
+  conversation.push({role:'user',content:value});
+  const typing = document.createElement('div');
+  typing.className = 'message bot';
+  typing.innerHTML = '<div class="bubble">Thinking…</div>';
+  messages.appendChild(typing); messages.scrollTop=messages.scrollHeight;
+
+  let answer;
+  try {
+    if (!AI_ENDPOINT) {
+      await new Promise(resolve => window.setTimeout(resolve,250));
+      answer = reply(value);
+    } else {
+      const response = await fetch(AI_ENDPOINT, {
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({messages:conversation.slice(-10)})
+      });
+      const data = await response.json();
+      if (!response.ok || !data.reply) throw new Error(data.error || 'AI request failed');
+      answer = data.reply;
+    }
+  } catch (error) {
+    answer = 'Sorry, the AI assistant is temporarily unavailable. ' + reply(value);
+  }
+
+  typing.remove();
+  conversation.push({role:'assistant',content:answer});
+  if (conversation.length > 12) conversation.splice(0, conversation.length - 12);
+  addMessage(answer,'bot');
 }
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();send();});
 document.querySelectorAll('.quick-actions button').forEach(b=>b.addEventListener('click',()=>send(b.dataset.message)));
