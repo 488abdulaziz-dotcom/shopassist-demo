@@ -1,4 +1,4 @@
-const ALLOWED_ORIGIN = "https://488abdaziz-dotcom.github.io";
+const ALLOWED_ORIGIN = "https://488abdulaziz-dotcom.github.io";
 const MODEL = "@cf/openai/gpt-oss-20b";
 
 const SYSTEM_PROMPT = `You are ShopAssist, a friendly and professional customer-support assistant for a fictional demonstration online shop.
